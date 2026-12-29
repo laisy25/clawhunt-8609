@@ -89,6 +89,10 @@
         if (!isInt(line.unitCents) || line.unitCents < 0) return false;
         if (!isInt(line.lineTotalCents) || line.lineTotalCents < 0) return false;
         if (!Array.isArray(line.modifiers) || !Array.isArray(line.modifierIds)) return false;
+        if (!line.modifiers.every(function (modifier) {
+          return modifier && typeof modifier === "object" && typeof modifier.label === "string";
+        })) return false;
+        if (!line.modifierIds.every(function (id) { return typeof id === "string"; })) return false;
         if (typeof line.note !== "string") return false;
         if (!ORDER_STATUSES[line.status]) return false;
       }

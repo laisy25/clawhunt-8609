@@ -35,7 +35,7 @@
 | 券资格：门槛、会员限定、午市限定、封顶；不可用禁用并说明原因 | `pricing.js` `couponStatus`；`app.js` `couponOptionHtml`/`couponReasonText` | `test_coupon_eligibility...`；oracle/engine V05/V06/V07/V08/V12/V16/V18 | F6、Q3、Q4 |
 | 已选券因改车/取消会员失效时自动取消并提示 | `app.js` `pruneCoupon`/`transact`；`store.js` | `test_coupon_eligibility...`（取消会员后 `couponId=null`） | F6 |
 | 刷新保存购物车/会员/模式/券/订单/库存；`shdc:v1:state` | `store.js` 版本化状态、`sanitize`、`writeState` | `test_reload_persistence_and_reset`；`test_storage_unavailable_degrades` | F10、F4 |
-| 损坏/语义非法存储状态：损坏 JSON、规格缺失或未知、订单结构损坏时不崩溃 | `store.js` `sanitize`/`validOrder`/`normalizedModifierIds`；加载时降级 | `test_reload_persistence_and_reset`（`{broken`、缺规格 cart、坏订单） | F10 |
+| 损坏/语义非法存储状态：损坏 JSON、规格缺失或未知、订单结构损坏（含 `modifiers` 数组内 null/无 label 元素）时不崩溃 | `store.js` `sanitize`/`validOrder`/`normalizedModifierIds`；加载时降级 | `test_reload_persistence_and_reset`（`{broken`、缺规格 cart、坏订单、嵌套非法 modifier） | F10 |
 | 需求中“共用规则/数据，别写死” | `pricing.js`/`availability.js` 接受 menu/promotions 参数；`data.js` 由 `generate.py` 生成 | oracle 独立输入；`test_runtime_reprice_is_not_hardcoded` | Q10、F1 |
 
 ### 第 3 轮（后厨与最终交付）

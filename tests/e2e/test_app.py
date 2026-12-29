@@ -637,6 +637,12 @@ def test_reload_persistence_and_reset(contexts, errors):
                   { lineId: 'A03-0010-L1', itemId: 'C01', name: '山椒鸡丝凉面', qty: 1,
                     unitCents: 2800, lineTotalCents: 2800, modifiers: [],
                     modifierIds: ['spice:none'], note: '', course: 'cold', status: 'queued' }
+                ], packagingFee: 0, serviceCharge: 280, totalCents: 3080, totalQuantity: 1 },
+              { id: 'A03-0011', seq: 11, table: 'A03', mode: 'dine_in', tableLabel: '3号桌',
+                placedAtLabel: '12:02', placedAtMinutes: 722, member: true, lines: [
+                  { lineId: 'A03-0011-L1', itemId: 'C01', name: '山椒鸡丝凉面', qty: 1,
+                    unitCents: 2800, lineTotalCents: 2800, modifiers: [null],
+                    modifierIds: ['spice:none'], note: '', course: 'cold', status: 'queued' }
                 ], packagingFee: 0, serviceCharge: 280, totalCents: 3080, totalQuantity: 1 }
             ],
             soldOut: {}, stock: {}
@@ -652,6 +658,13 @@ def test_reload_persistence_and_reset(contexts, errors):
     expect(page.locator('[data-testid="sum-total"]')).to_have_attribute("data-cents", "3080")
     close_cart(page)
     expect(page.locator('[data-testid="cart-live"]')).to_contain_text("购物车")
+
+    # The same state must not crash the KDS either; the order with a null
+    # modifier element is dropped while the valid order remains visible.
+    kds = open_kds(page.context, errors)
+    expect(kds.locator('[data-testid="ticket-A03-0010"]')).to_be_visible()
+    expect(kds.locator('[data-testid="ticket-A03-0011"]')).to_have_count(0)
+    expect(kds.locator('[data-testid="ticket-A03-0010"]')).to_contain_text("山椒鸡丝凉面")
 
 
 def test_storage_unavailable_degrades(contexts, errors):
