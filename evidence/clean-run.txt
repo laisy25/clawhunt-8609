@@ -1,0 +1,10 @@
+clean copy: clawhunt-8609 (105 entries)
+$ python input/generate.py
+generate: deterministic (53 files unchanged)
+$ python tests/oracle.py --check
+oracle: PASS
+$ node tests/engine.test.js
+engine: PASS: 562 assertions — 20 real vectors, 4 synthetic vectors, 4 availability cases (192 items), 5 split cases, 5 modifier cases
+$ python -m pytest -q
+e2e: 17 passed in 30.98s
+CLEAN RUN PASS

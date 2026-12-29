@@ -1,0 +1,43 @@
+{
+  "color": {
+    "paper": "#F6F0E4",
+    "surface": "#FFFDF7",
+    "ink": "#1E2B23",
+    "muted": "#5C675E",
+    "primary": "#1F5D45",
+    "primaryInk": "#FFFDF7",
+    "accent": "#B4471F",
+    "accentSoft": "#F4DED2",
+    "line": "#D9D0BE",
+    "danger": "#A62B23",
+    "ok": "#2E6B3E",
+    "gold": "#7A5C16",
+    "kdsBg": "#141B17",
+    "kdsSurface": "#1E2822",
+    "kdsInk": "#F2ECDD",
+    "kdsMuted": "#AEB8AF",
+    "kdsLine": "#34423A",
+    "kdsAccent": "#E1B55C",
+    "kdsDanger": "#F08A6E"
+  },
+  "font": {
+    "sans": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "serif": "\"Noto Serif SC\", \"Songti SC\", \"SimSun\", serif"
+  },
+  "radius": {
+    "sm": "8px",
+    "md": "14px",
+    "lg": "22px",
+    "pill": "999px"
+  },
+  "space": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "24px",
+    "6": "32px",
+    "7": "48px"
+  },
+  "touchMin": "44px"
+}

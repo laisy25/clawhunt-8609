@@ -1,0 +1,6 @@
+# Text deliverables use LF; the reference-image and evidence PNGs stay binary.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

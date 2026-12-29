@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="鸡翅">
+  <rect width="96" height="96" rx="24" fill="#EAD8BF"/>
+
+<path d="M26 58c-4-14 6-29 22-32 11-2 20 5 22 15 2 12-6 21-18 22-5 0-9 3-12 8-6-2-11-6-14-13z" fill="#E8C57A" stroke="#1E2B23" stroke-width="3"/>
+<path d="M61 27c7-4 14-2 16 4 2 5-2 10-8 10" fill="#FFFDF7" stroke="#1E2B23" stroke-width="3"/>
+<path d="M30 47c7 2 13 7 17 15M39 36c6 2 12 7 15 14" fill="none" stroke="#B4471F" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<circle cx="58" cy="52" r="2" fill="#1E2B23"/>
+</svg>

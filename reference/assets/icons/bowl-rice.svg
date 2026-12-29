@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="米饭碗">
+  <rect width="96" height="96" rx="24" fill="#E7DEC8"/>
+
+<path d="M20 50h56c-2 17-12 26-28 26S22 67 20 50z" fill="#FFFDF7" stroke="#1E2B23" stroke-width="3"/>
+<path d="M30 50c2-13 30-13 34 0" fill="#E8C57A"/>
+<circle cx="51" cy="40" r="13" fill="#FFFDF7" stroke="#1E2B23" stroke-width="3"/>
+<path d="M44 36l3 3M53 33l3 3M48 44l3 3" stroke="#1F5D45" stroke-width="3" stroke-linecap="round"/>
+<path d="M24 58h48" stroke="#1F5D45" stroke-width="5"/>
+<path d="M40 24c-3-4 2-7-1-11M56 24c-3-4 2-7-1-11" fill="none" stroke="#7FA06D" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="冷饮杯">
+  <rect width="96" height="96" rx="24" fill="#DCE8D8"/>
+
+<path d="M32 26h32l-5 50H37z" fill="#FFFDF7" stroke="#1E2B23" stroke-width="3"/>
+<path d="M35 30h26l-2 22H37z" fill="#E8C57A" opacity=".85"/>
+<rect x="42" y="34" width="9" height="9" rx="2" fill="#BFDDD6" stroke="#1E2B23" stroke-width="2" transform="rotate(12 46 38)"/>
+<rect x="51" y="43" width="8" height="8" rx="2" fill="#BFDDD6" stroke="#1E2B23" stroke-width="2"/>
+<path d="M59 17 50 34" stroke="#B4471F" stroke-width="4" stroke-linecap="round"/>
+<circle cx="65" cy="30" r="5" fill="#7FA06D"/>
+</svg>

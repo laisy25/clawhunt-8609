@@ -1,0 +1,3 @@
+# Optional E2E tooling only. The reference app itself has no runtime dependencies.
+pytest==9.2.0
+playwright==1.62.0

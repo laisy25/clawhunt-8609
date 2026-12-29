@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="巷口小馆标记">
+  <circle cx="32" cy="32" r="31" fill="#1F5D45"/>
+  <path d="M14 35h36c-2 12-8 18-18 18s-16-6-18-18z" fill="#FFFDF7"/>
+  <path d="M14 35h36" stroke="#E1B55C" stroke-width="4"/>
+  <path d="M24 22c-3-4 2-7-1-11M34 22c-3-4 2-7-1-11" fill="none" stroke="#F2ECDD" stroke-width="3" stroke-linecap="round"/>
+  <path d="M25 13l10 11M35 13l7 9" stroke="#B4471F" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

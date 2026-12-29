@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="玉米">
+  <rect width="96" height="96" rx="24" fill="#EDE1B8"/>
+
+<path d="M48 20c14 0 22 18 20 40-2 14-9 22-20 22s-18-8-20-22c-2-22 6-40 20-40z" fill="#E8C57A" stroke="#1E2B23" stroke-width="3"/>
+<path d="M34 28c-11 4-16 14-14 26 7-2 13-8 16-16zM62 28c11 4 16 14 14 26-7-2-13-8-16-16z" fill="#7FA06D" stroke="#1E2B23" stroke-width="2"/>
+<path d="M39 36h18M38 46h20M39 56h18M40 66h16M48 30v44" stroke="#1E2B23" stroke-width="2" opacity=".55"/>
+</svg>

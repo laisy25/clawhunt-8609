@@ -1,0 +1,78 @@
+{
+  "fullReduction": {
+    "basis": "itemSubtotal",
+    "tiers": [
+      {
+        "thresholdCents": 10000,
+        "reduceCents": 1500
+      },
+      {
+        "thresholdCents": 20000,
+        "reduceCents": 3500
+      },
+      {
+        "thresholdCents": 30000,
+        "reduceCents": 6000
+      }
+    ]
+  },
+  "coupons": [
+    {
+      "id": "C-NEW10",
+      "name": "新客满80减10",
+      "type": "fixed",
+      "valueCents": 1000,
+      "minSpendCents": 8000,
+      "memberOnly": false,
+      "windows": null
+    },
+    {
+      "id": "C-MEM20",
+      "name": "会员满120减20",
+      "type": "fixed",
+      "valueCents": 2000,
+      "minSpendCents": 12000,
+      "memberOnly": true,
+      "windows": null
+    },
+    {
+      "id": "C-LUNCH90",
+      "name": "午市9折券",
+      "type": "percent",
+      "percentOff": 10,
+      "capCents": 2500,
+      "minSpendCents": 6000,
+      "memberOnly": false,
+      "windows": [
+        "lunch"
+      ]
+    },
+    {
+      "id": "C-20030",
+      "name": "满200减30",
+      "type": "fixed",
+      "valueCents": 3000,
+      "minSpendCents": 20000,
+      "memberOnly": false,
+      "windows": null
+    },
+    {
+      "id": "C-15CAP30",
+      "name": "8.5折券（封顶30）",
+      "type": "percent",
+      "percentOff": 15,
+      "capCents": 3000,
+      "minSpendCents": 15000,
+      "memberOnly": false,
+      "windows": null
+    }
+  ],
+  "serviceChargePercent": 10,
+  "packagingFeeCents": 100,
+  "serviceChargeModes": [
+    "dine_in"
+  ],
+  "packagingModes": [
+    "takeaway"
+  ]
+}

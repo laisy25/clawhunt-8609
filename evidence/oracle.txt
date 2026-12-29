@@ -1,0 +1,30 @@
+vectors.json matches the independent oracle
+oracle: real vectors: 20
+  V01  12:30  dine_in  member=False coupon=None       subtotal=  1200 full=    0 coupon=    0 service=  120 pack=   0 total=  1320
+  V02  12:30  dine_in  member=True  coupon=None       subtotal=  1000 full=    0 coupon=    0 service=  100 pack=   0 total=  1100
+  V03  12:30  dine_in  member=True  coupon=C-LUNCH90  subtotal= 14000 full= 1500 coupon= 1250 service= 1125 pack=   0 total= 12375
+  V04  12:30  takeaway member=True  coupon=C-LUNCH90  subtotal= 14000 full= 1500 coupon= 1250 service=    0 pack= 500 total= 11750
+  V05  18:30  dine_in  member=True  coupon=C-LUNCH90  subtotal= 14000 full= 1500 coupon=    0 service= 1250 pack=   0 total= 13750
+  V06  12:30  dine_in  member=False coupon=C-LUNCH90  subtotal= 15500 full= 1500 coupon= 1400 service= 1260 pack=   0 total= 13860
+  V07  12:30  dine_in  member=True  coupon=C-MEM20    subtotal= 14000 full= 1500 coupon= 2000 service= 1050 pack=   0 total= 11550
+  V08  12:30  dine_in  member=False coupon=C-MEM20    subtotal= 15500 full= 1500 coupon=    0 service= 1400 pack=   0 total= 15400
+  V09  12:30  dine_in  member=True  coupon=None       subtotal= 10000 full= 1500 coupon=    0 service=  850 pack=   0 total=  9350
+  V10  12:30  dine_in  member=True  coupon=None       subtotal= 20000 full= 3500 coupon=    0 service= 1650 pack=   0 total= 18150
+  V11  12:30  dine_in  member=True  coupon=None       subtotal= 30000 full= 6000 coupon=    0 service= 2400 pack=   0 total= 26400
+  V12  12:30  dine_in  member=True  coupon=C-15CAP30  subtotal= 30000 full= 6000 coupon= 3000 service= 2100 pack=   0 total= 23100
+  V13  12:30  dine_in  member=True  coupon=C-15CAP30  subtotal= 15000 full= 1500 coupon= 2025 service= 1148 pack=   0 total= 12623
+  V14  12:30  dine_in  member=True  coupon=C-LUNCH90  subtotal= 15000 full= 1500 coupon= 1350 service= 1215 pack=   0 total= 13365
+  V15  12:30  takeaway member=True  coupon=C-15CAP30  subtotal= 15000 full= 1500 coupon= 2025 service=    0 pack= 800 total= 12275
+  V16  12:30  dine_in  member=True  coupon=C-15CAP30  subtotal= 11600 full= 1500 coupon=    0 service= 1010 pack=   0 total= 11110
+  V17  12:30  dine_in  member=True  coupon=None       subtotal= 14000 full= 1500 coupon=    0 service= 1250 pack=   0 total= 13750
+  V18  12:30  dine_in  member=True  coupon=C-NEW10    subtotal= 14000 full= 1500 coupon= 1000 service= 1150 pack=   0 total= 12650
+  V19  12:30  dine_in  member=True  coupon=None       subtotal=  9000 full=    0 coupon=    0 service=  900 pack=   0 total=  9900
+  V20  18:30  dine_in  member=True  coupon=None       subtotal= 10600 full= 1500 coupon=    0 service=  910 pack=   0 total= 10010
+oracle: synthetic vectors: 4
+  X1: subtotal=9999 full=0 coupon=0 service=1000 total=10999
+  X2: subtotal=10000 full=1500 coupon=0 service=850 total=9350
+  X3: subtotal=350 full=0 coupon=53 service=30 total=327
+  X4: subtotal=3000 full=0 coupon=3000 service=0 total=0
+oracle: availability cases: 4
+oracle: split cases: 5
+oracle: modifier cases: 5

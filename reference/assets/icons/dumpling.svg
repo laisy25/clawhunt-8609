@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="蒸饺">
+  <rect width="96" height="96" rx="24" fill="#EDE0C8"/>
+
+<path d="M18 62c0-14 11-24 24-24 10 0 17 5 20 12 6-2 14 3 16 12z" fill="#FFFDF7" stroke="#1E2B23" stroke-width="3"/>
+<path d="M25 55c6-7 16-7 22 0M42 47c6-6 14-6 20 0" fill="none" stroke="#1E2B23" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M28 38c-2-5 3-6 1-11M46 30c-2-5 3-6 1-11" fill="none" stroke="#1F5D45" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+<path d="M19 68h62" stroke="#E8C57A" stroke-width="5" stroke-linecap="round"/>
+</svg>

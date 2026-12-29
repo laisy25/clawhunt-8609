@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141B17">
+  <title>巷口小馆 · 后厨出餐台</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="kds">
+  <div class="storage-banner" data-testid="storage-banner" id="storage-banner" role="status" hidden>
+    存储不可用：本机可继续操作，但刷新后数据不会保留，也无法与点餐页同步。
+  </div>
+  <header class="kds-top">
+    <div class="kds-brand">
+      <img src="assets/logo.svg" alt="" width="48" height="48">
+      <div>
+        <p class="kds-eyebrow">巷口小馆</p>
+        <h1>后厨出餐台</h1>
+      </div>
+    </div>
+    <div class="kds-top-meta">
+      <span class="kds-chip" data-testid="kds-clock" id="kds-clock">12:30</span>
+      <a class="kds-link" href="index.html">点餐页</a>
+    </div>
+  </header>
+
+  <section class="kds-stats" aria-label="出餐统计">
+    <div class="kds-stat">
+      <span class="kds-stat-label">待起菜</span>
+      <strong class="kds-stat-value" data-testid="stat-waiting" data-count="0">0</strong>
+    </div>
+    <div class="kds-stat">
+      <span class="kds-stat-label">待制作</span>
+      <strong class="kds-stat-value" data-testid="stat-queued" data-count="0">0</strong>
+    </div>
+    <div class="kds-stat">
+      <span class="kds-stat-label">制作中</span>
+      <strong class="kds-stat-value" data-testid="stat-cooking" data-count="0">0</strong>
+    </div>
+    <div class="kds-stat">
+      <span class="kds-stat-label">已出餐</span>
+      <strong class="kds-stat-value" data-testid="stat-ready" data-count="0">0</strong>
+    </div>
+    <div class="kds-stat kds-stat-danger">
+      <span class="kds-stat-label">超时订单</span>
+      <strong class="kds-stat-value" data-testid="stat-overtime" data-count="0">0</strong>
+    </div>
+  </section>
+
+  <main class="kds-main">
+    <section class="kds-tickets" aria-labelledby="tickets-title">
+      <div class="kds-section-head">
+        <div>
+          <p class="kds-eyebrow">实时</p>
+          <h2 id="tickets-title">出餐单</h2>
+        </div>
+        <p class="kds-hint">超过 15 分钟未完成会标为超时。</p>
+      </div>
+      <div class="kds-empty" data-testid="kds-empty" id="kds-empty">暂无订单。点餐页提交后会出现在这里。</div>
+      <div class="ticket-grid" id="tickets" data-testid="tickets"></div>
+    </section>
+
+    <aside class="kds-side" aria-labelledby="soldout-title">
+      <div class="kds-section-head">
+        <div>
+          <p class="kds-eyebrow">余量</p>
+          <h2 id="soldout-title">沽清管理</h2>
+        </div>
+      </div>
+      <p class="kds-hint">停售后点餐页立即不可下单；不影响已提交的订单。</p>
+      <div class="soldout-list" id="soldout-list" data-testid="soldout-list"></div>
+    </aside>
+  </main>
+
+  <div class="kds-toast" data-testid="kds-toast" id="kds-toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" data-testid="kds-live" id="kds-live" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/availability.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/kds.js"></script>
+</body>
+</html>

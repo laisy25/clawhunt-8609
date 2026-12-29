@@ -1,0 +1,1267 @@
+{
+  "schemaVersion": 1,
+  "restaurant": {
+    "name": "巷口小馆",
+    "tagline": "灶火不熄，巷口等你",
+    "currency": "CNY",
+    "currencySymbol": "¥",
+    "timezone": "Asia/Shanghai",
+    "splitMin": 2,
+    "splitMax": 6,
+    "overtimeMinutes": 15
+  },
+  "modifierGroups": {
+    "spice": {
+      "label": "辣度",
+      "required": true,
+      "kind": "single",
+      "options": [
+        {
+          "id": "none",
+          "label": "不辣",
+          "deltaCents": 0
+        },
+        {
+          "id": "mild",
+          "label": "微辣",
+          "deltaCents": 0
+        },
+        {
+          "id": "medium",
+          "label": "中辣",
+          "deltaCents": 0
+        },
+        {
+          "id": "hot",
+          "label": "特辣",
+          "deltaCents": 0
+        }
+      ]
+    },
+    "portion": {
+      "label": "份量",
+      "required": true,
+      "kind": "single",
+      "options": [
+        {
+          "id": "regular",
+          "label": "标准份",
+          "deltaCents": 0
+        },
+        {
+          "id": "large",
+          "label": "大份",
+          "deltaCents": 800
+        }
+      ]
+    },
+    "addon": {
+      "label": "加料",
+      "required": false,
+      "kind": "multiple",
+      "options": [
+        {
+          "id": "egg",
+          "label": "溏心蛋",
+          "deltaCents": 300
+        },
+        {
+          "id": "peanut",
+          "label": "花生碎",
+          "deltaCents": 200
+        },
+        {
+          "id": "noodle",
+          "label": "加面",
+          "deltaCents": 400
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "id": "cold",
+      "name": "凉菜",
+      "subtitle": "开胃小碟",
+      "icon": "plate-cold"
+    },
+    {
+      "id": "hot",
+      "name": "热炒",
+      "subtitle": "灶火现炒",
+      "icon": "plate-stirfry"
+    },
+    {
+      "id": "staple",
+      "name": "主食",
+      "subtitle": "扎实管饱",
+      "icon": "bowl-rice"
+    },
+    {
+      "id": "grill",
+      "name": "烤物",
+      "subtitle": "炭火慢烤",
+      "icon": "plate-grill"
+    },
+    {
+      "id": "soup",
+      "name": "汤羹",
+      "subtitle": "暖胃一碗",
+      "icon": "bowl-soup"
+    },
+    {
+      "id": "drink",
+      "name": "饮品",
+      "subtitle": "解辣解腻",
+      "icon": "cup-cold"
+    }
+  ],
+  "items": [
+    {
+      "id": "C01",
+      "name": "山椒鸡丝凉面",
+      "description": "手撕鸡丝配山椒油，凉面筋道，酸辣开胃。",
+      "category": "cold",
+      "priceCents": 2800,
+      "memberPriceCents": 2500,
+      "course": "cold",
+      "windows": [
+        "all"
+      ],
+      "stock": 30,
+      "initialSoldOut": false,
+      "maxQty": 5,
+      "icon": "bowl-noodle",
+      "modifierGroups": [
+        "spice",
+        "addon"
+      ],
+      "allergens": [
+        "面筋",
+        "芝麻"
+      ],
+      "tags": [
+        "招牌",
+        "爽口"
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "椒麻黄瓜",
+      "description": "现拍黄瓜拌青花椒油，清脆带麻。",
+      "category": "cold",
+      "priceCents": 1200,
+      "memberPriceCents": 1000,
+      "course": "cold",
+      "windows": [
+        "all"
+      ],
+      "stock": 40,
+      "initialSoldOut": false,
+      "maxQty": 5,
+      "icon": "plate-cold",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [],
+      "tags": [
+        "爽口",
+        "素食"
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "凉拌木耳",
+      "description": "黑木耳配香醋与小米椒，脆爽解腻。",
+      "category": "cold",
+      "priceCents": 1600,
+      "memberPriceCents": 1400,
+      "course": "cold",
+      "windows": [
+        "all"
+      ],
+      "stock": 30,
+      "initialSoldOut": false,
+      "maxQty": 5,
+      "icon": "plate-cold",
+      "modifierGroups": [
+        "spice",
+        "addon"
+      ],
+      "allergens": [
+        "芝麻"
+      ],
+      "tags": [
+        "素食"
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "口水鸡",
+      "description": "冰皮鸡肉浸红油，花生碎与芝麻提香。",
+      "category": "cold",
+      "priceCents": 3200,
+      "memberPriceCents": 2900,
+      "course": "cold",
+      "windows": [
+        "all"
+      ],
+      "stock": 20,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "plate-cold",
+      "modifierGroups": [
+        "spice",
+        "addon"
+      ],
+      "allergens": [
+        "花生",
+        "芝麻"
+      ],
+      "tags": [
+        "招牌",
+        "下酒"
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "糖醋小排",
+      "description": "小排先炸后煨，酸甜挂汁，骨香入味。",
+      "category": "cold",
+      "priceCents": 3600,
+      "memberPriceCents": 3200,
+      "course": "cold",
+      "windows": [
+        "all"
+      ],
+      "stock": 16,
+      "initialSoldOut": false,
+      "maxQty": 2,
+      "icon": "plate-cold",
+      "modifierGroups": [],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "下饭"
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "麻酱菠菜",
+      "description": "焯水菠菜拌芝麻酱，清爽绵香。",
+      "category": "cold",
+      "priceCents": 1800,
+      "memberPriceCents": 1600,
+      "course": "cold",
+      "windows": [
+        "all"
+      ],
+      "stock": 24,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "plate-cold",
+      "modifierGroups": [
+        "addon"
+      ],
+      "allergens": [
+        "芝麻"
+      ],
+      "tags": [
+        "素食"
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "醉香毛豆",
+      "description": "毛豆以花雕醉卤浸泡，咸鲜回甘。",
+      "category": "cold",
+      "priceCents": 1400,
+      "memberPriceCents": 1200,
+      "course": "cold",
+      "windows": [
+        "all"
+      ],
+      "stock": 30,
+      "initialSoldOut": false,
+      "maxQty": 5,
+      "icon": "plate-cold",
+      "modifierGroups": [],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "下酒"
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "手撕茄子",
+      "description": "烤茄子撕条拌蒜泥，软糯鲜香，晚市限定。",
+      "category": "cold",
+      "priceCents": 2200,
+      "memberPriceCents": 1900,
+      "course": "cold",
+      "windows": [
+        "dinner"
+      ],
+      "stock": 18,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "eggplant",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "晚市限定"
+      ]
+    },
+    {
+      "id": "H01",
+      "name": "青椒小炒肉",
+      "description": "五花肉与青椒大火爆炒，锅气足。",
+      "category": "hot",
+      "priceCents": 4200,
+      "memberPriceCents": 3800,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 20,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "plate-stirfry",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "下饭"
+      ]
+    },
+    {
+      "id": "H02",
+      "name": "干煸四季豆",
+      "description": "四季豆煸至起皱，肉末芽菜添香。",
+      "category": "hot",
+      "priceCents": 2800,
+      "memberPriceCents": 2500,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 25,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "plate-stirfry",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [],
+      "tags": [
+        "下饭"
+      ]
+    },
+    {
+      "id": "H03",
+      "name": "宫保鸡丁",
+      "description": "鸡丁滑嫩，花生与干椒同炒，酸甜微辣。",
+      "category": "hot",
+      "priceCents": 3800,
+      "memberPriceCents": 3400,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 22,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "plate-stirfry",
+      "modifierGroups": [
+        "spice",
+        "addon"
+      ],
+      "allergens": [
+        "花生",
+        "大豆"
+      ],
+      "tags": [
+        "招牌"
+      ]
+    },
+    {
+      "id": "H04",
+      "name": "番茄炒蛋",
+      "description": "沙瓤番茄配嫩炒蛋，家常不腻。",
+      "category": "hot",
+      "priceCents": 2600,
+      "memberPriceCents": 2300,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 26,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "egg",
+      "modifierGroups": [],
+      "allergens": [
+        "蛋"
+      ],
+      "tags": [
+        "家常"
+      ]
+    },
+    {
+      "id": "H05",
+      "name": "麻婆豆腐",
+      "description": "嫩豆腐裹牛肉末与豆瓣酱，麻辣烫口。",
+      "category": "hot",
+      "priceCents": 3000,
+      "memberPriceCents": 2700,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 24,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "tofu",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "下饭"
+      ]
+    },
+    {
+      "id": "H06",
+      "name": "蒜蓉西兰花",
+      "description": "西兰花急火快炒，蒜香清亮。",
+      "category": "hot",
+      "priceCents": 2400,
+      "memberPriceCents": 2100,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 26,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "plate-stirfry",
+      "modifierGroups": [],
+      "allergens": [],
+      "tags": [
+        "素食"
+      ]
+    },
+    {
+      "id": "H07",
+      "name": "鱼香肉丝",
+      "description": "肉丝配木耳笋丝，鱼香汁酸甜微辣。",
+      "category": "hot",
+      "priceCents": 3600,
+      "memberPriceCents": 3200,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 22,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "plate-stirfry",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "下饭"
+      ]
+    },
+    {
+      "id": "H08",
+      "name": "黑椒牛柳",
+      "description": "牛柳大火快炒，黑椒汁浓，晚市限定。",
+      "category": "hot",
+      "priceCents": 5200,
+      "memberPriceCents": 4700,
+      "course": "hot",
+      "windows": [
+        "dinner"
+      ],
+      "stock": 12,
+      "initialSoldOut": false,
+      "maxQty": 2,
+      "icon": "plate-stirfry",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "晚市限定"
+      ]
+    },
+    {
+      "id": "H09",
+      "name": "午市快炒时蔬",
+      "description": "当日时蔬蒜蓉快炒，午市限定。",
+      "category": "hot",
+      "priceCents": 2200,
+      "memberPriceCents": 1900,
+      "course": "hot",
+      "windows": [
+        "lunch"
+      ],
+      "stock": 20,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "plate-stirfry",
+      "modifierGroups": [
+        "addon"
+      ],
+      "allergens": [],
+      "tags": [
+        "午市限定",
+        "素食"
+      ]
+    },
+    {
+      "id": "H10",
+      "name": "香辣虾球",
+      "description": "去壳虾球与干辣椒同炒，每日限量。",
+      "category": "hot",
+      "priceCents": 5800,
+      "memberPriceCents": 5300,
+      "course": "hot",
+      "windows": [
+        "dinner"
+      ],
+      "stock": 2,
+      "initialSoldOut": false,
+      "maxQty": 2,
+      "icon": "shrimp",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [
+        "甲壳类"
+      ],
+      "tags": [
+        "限量"
+      ]
+    },
+    {
+      "id": "S01",
+      "name": "慢炖牛腩饭",
+      "description": "牛腩小火慢炖三小时，浓汁拌饭。",
+      "category": "staple",
+      "priceCents": 4200,
+      "memberPriceCents": 3800,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 20,
+      "initialSoldOut": false,
+      "maxQty": 5,
+      "icon": "bowl-rice",
+      "modifierGroups": [
+        "portion",
+        "addon"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "招牌"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "招牌卤肉饭",
+      "description": "卤肉丁肥瘦相间，卤汁浸饭。",
+      "category": "staple",
+      "priceCents": 3400,
+      "memberPriceCents": 3000,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 24,
+      "initialSoldOut": false,
+      "maxQty": 5,
+      "icon": "bowl-rice",
+      "modifierGroups": [
+        "portion",
+        "addon"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "招牌"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "山菌鸡汤面",
+      "description": "山菌与鸡汤熬底，细面吸汤。",
+      "category": "staple",
+      "priceCents": 3200,
+      "memberPriceCents": 2900,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 20,
+      "initialSoldOut": false,
+      "maxQty": 5,
+      "icon": "bowl-noodle",
+      "modifierGroups": [
+        "portion",
+        "addon"
+      ],
+      "allergens": [
+        "面筋"
+      ],
+      "tags": []
+    },
+    {
+      "id": "S04",
+      "name": "葱油拌面",
+      "description": "现熬葱油拌细面，酱香浓郁。",
+      "category": "staple",
+      "priceCents": 2400,
+      "memberPriceCents": 2100,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 24,
+      "initialSoldOut": false,
+      "maxQty": 5,
+      "icon": "bowl-noodle",
+      "modifierGroups": [
+        "portion",
+        "addon"
+      ],
+      "allergens": [
+        "面筋",
+        "大豆"
+      ],
+      "tags": []
+    },
+    {
+      "id": "S05",
+      "name": "腊味煲仔饭",
+      "description": "腊肠腊肉与米同煲，锅巴焦香，晚市限定。",
+      "category": "staple",
+      "priceCents": 4600,
+      "memberPriceCents": 4200,
+      "course": "staple",
+      "windows": [
+        "dinner"
+      ],
+      "stock": 14,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "bowl-rice",
+      "modifierGroups": [
+        "portion",
+        "addon"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "晚市限定"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "素三鲜蒸饺（6只）",
+      "description": "香菇、粉丝与青菜作馅，现蒸上桌。",
+      "category": "staple",
+      "priceCents": 2600,
+      "memberPriceCents": 2300,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 18,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "dumpling",
+      "modifierGroups": [
+        "addon"
+      ],
+      "allergens": [
+        "面筋",
+        "大豆"
+      ],
+      "tags": [
+        "素食"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "午市套餐·鸡腿饭",
+      "description": "酱烤鸡腿配时蔬与米饭，午市限定。",
+      "category": "staple",
+      "priceCents": 3900,
+      "memberPriceCents": 3500,
+      "course": "staple",
+      "windows": [
+        "lunch"
+      ],
+      "stock": 20,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "bowl-rice",
+      "modifierGroups": [
+        "spice",
+        "addon"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "午市限定"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "白米饭",
+      "description": "五常米现蒸，粒粒分明。",
+      "category": "staple",
+      "priceCents": 400,
+      "memberPriceCents": 300,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 200,
+      "initialSoldOut": false,
+      "maxQty": 10,
+      "icon": "bowl-rice",
+      "modifierGroups": [],
+      "allergens": [],
+      "tags": []
+    },
+    {
+      "id": "G01",
+      "name": "炭烤松阪肉",
+      "description": "松阪肉炭火慢烤，边缘焦脆，晚市限定。",
+      "category": "grill",
+      "priceCents": 4800,
+      "memberPriceCents": 4400,
+      "course": "hot",
+      "windows": [
+        "dinner"
+      ],
+      "stock": 14,
+      "initialSoldOut": false,
+      "maxQty": 2,
+      "icon": "plate-grill",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "晚市限定",
+        "限量"
+      ]
+    },
+    {
+      "id": "G02",
+      "name": "炭烤鸡翅（2只）",
+      "description": "鸡翅腌后炭烤，刷蜂蜜酱油。",
+      "category": "grill",
+      "priceCents": 3200,
+      "memberPriceCents": 2900,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 18,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "chicken-wing",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [
+        "大豆",
+        "芝麻"
+      ],
+      "tags": []
+    },
+    {
+      "id": "G03",
+      "name": "烤茄子",
+      "description": "整茄炭烤后剖开，铺蒜蓉与青椒。",
+      "category": "grill",
+      "priceCents": 2000,
+      "memberPriceCents": 1700,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 20,
+      "initialSoldOut": true,
+      "maxQty": 4,
+      "icon": "eggplant",
+      "modifierGroups": [
+        "spice",
+        "addon"
+      ],
+      "allergens": [
+        "大豆",
+        "芝麻"
+      ],
+      "tags": [
+        "炭烤"
+      ]
+    },
+    {
+      "id": "G04",
+      "name": "烤玉米",
+      "description": "甜玉米刷酱油炭烤，焦香带甜。",
+      "category": "grill",
+      "priceCents": 1200,
+      "memberPriceCents": 1000,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 30,
+      "initialSoldOut": false,
+      "maxQty": 5,
+      "icon": "corn",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [],
+      "tags": [
+        "素食"
+      ]
+    },
+    {
+      "id": "G05",
+      "name": "炭烤羊肉串（3串）",
+      "description": "羊腿肉现穿现烤，孜然辣椒面。",
+      "category": "grill",
+      "priceCents": 3600,
+      "memberPriceCents": 3200,
+      "course": "hot",
+      "windows": [
+        "dinner"
+      ],
+      "stock": 20,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "plate-grill",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [],
+      "tags": [
+        "晚市限定"
+      ]
+    },
+    {
+      "id": "G06",
+      "name": "蒜香烤蘑菇",
+      "description": "口蘑酿蒜蓉，炭火烤出汁水。",
+      "category": "grill",
+      "priceCents": 2400,
+      "memberPriceCents": 2100,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 20,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "mushroom",
+      "modifierGroups": [],
+      "allergens": [],
+      "tags": [
+        "素食"
+      ]
+    },
+    {
+      "id": "G07",
+      "name": "炭烤掌中宝",
+      "description": "鸡脆骨炭烤，爽脆有嚼劲，晚市限定。",
+      "category": "grill",
+      "priceCents": 3800,
+      "memberPriceCents": 3400,
+      "course": "hot",
+      "windows": [
+        "dinner"
+      ],
+      "stock": 16,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "plate-grill",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "晚市限定"
+      ]
+    },
+    {
+      "id": "G08",
+      "name": "芝士烤红薯",
+      "description": "蜜薯烤软，铺芝士焗至融化。",
+      "category": "grill",
+      "priceCents": 1800,
+      "memberPriceCents": 1600,
+      "course": "hot",
+      "windows": [
+        "all"
+      ],
+      "stock": 22,
+      "initialSoldOut": false,
+      "maxQty": 3,
+      "icon": "plate-grill",
+      "modifierGroups": [],
+      "allergens": [
+        "乳"
+      ],
+      "tags": [
+        "素食"
+      ]
+    },
+    {
+      "id": "T01",
+      "name": "番茄蛋花汤",
+      "description": "番茄熬汤，蛋花轻盈，酸甜暖胃。",
+      "category": "soup",
+      "priceCents": 1600,
+      "memberPriceCents": 1400,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 30,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "bowl-soup",
+      "modifierGroups": [],
+      "allergens": [
+        "蛋"
+      ],
+      "tags": []
+    },
+    {
+      "id": "T02",
+      "name": "菌菇豆腐汤",
+      "description": "三种菌菇与嫩豆腐同煮，清鲜。",
+      "category": "soup",
+      "priceCents": 1800,
+      "memberPriceCents": 1600,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 28,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "mushroom",
+      "modifierGroups": [],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": [
+        "素食"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "酸辣汤",
+      "description": "木耳、豆腐与蛋花，胡椒酸辣。",
+      "category": "soup",
+      "priceCents": 1800,
+      "memberPriceCents": 1600,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 28,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "bowl-soup",
+      "modifierGroups": [
+        "spice"
+      ],
+      "allergens": [
+        "蛋",
+        "大豆"
+      ],
+      "tags": [
+        "素食"
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "冬瓜排骨汤",
+      "description": "排骨与冬瓜慢炖，清甜不腻。",
+      "category": "soup",
+      "priceCents": 2600,
+      "memberPriceCents": 2300,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 18,
+      "initialSoldOut": false,
+      "maxQty": 2,
+      "icon": "bowl-soup",
+      "modifierGroups": [],
+      "allergens": [],
+      "tags": [
+        "暖胃"
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "午市例汤（小份）",
+      "description": "每日午市轮换例汤，售完即止。",
+      "category": "soup",
+      "priceCents": 800,
+      "memberPriceCents": 700,
+      "course": "staple",
+      "windows": [
+        "lunch"
+      ],
+      "stock": 40,
+      "initialSoldOut": false,
+      "maxQty": 2,
+      "icon": "bowl-soup",
+      "modifierGroups": [],
+      "allergens": [
+        "蛋"
+      ],
+      "tags": [
+        "午市限定"
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "紫菜蛋花汤",
+      "description": "紫菜与蛋花，清爽咸鲜。",
+      "category": "soup",
+      "priceCents": 1200,
+      "memberPriceCents": 1000,
+      "course": "staple",
+      "windows": [
+        "all"
+      ],
+      "stock": 30,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "bowl-soup",
+      "modifierGroups": [],
+      "allergens": [
+        "蛋"
+      ],
+      "tags": []
+    },
+    {
+      "id": "D01",
+      "name": "酸梅汤",
+      "description": "乌梅与山楂慢熬，冰镇解腻。",
+      "category": "drink",
+      "priceCents": 1200,
+      "memberPriceCents": 1000,
+      "course": "drink",
+      "windows": [
+        "all"
+      ],
+      "stock": 60,
+      "initialSoldOut": false,
+      "maxQty": 10,
+      "icon": "cup-cold",
+      "modifierGroups": [],
+      "allergens": [],
+      "tags": [
+        "招牌"
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "青提气泡水",
+      "description": "青提果泥与气泡水现调，清爽低甜。",
+      "category": "drink",
+      "priceCents": 1800,
+      "memberPriceCents": 1600,
+      "course": "drink",
+      "windows": [
+        "all"
+      ],
+      "stock": 40,
+      "initialSoldOut": false,
+      "maxQty": 6,
+      "icon": "cup-cold",
+      "modifierGroups": [],
+      "allergens": [],
+      "tags": []
+    },
+    {
+      "id": "D03",
+      "name": "冰镇豆浆",
+      "description": "现磨黄豆，冰镇后更顺口。",
+      "category": "drink",
+      "priceCents": 1000,
+      "memberPriceCents": 900,
+      "course": "drink",
+      "windows": [
+        "all"
+      ],
+      "stock": 50,
+      "initialSoldOut": false,
+      "maxQty": 6,
+      "icon": "cup-cold",
+      "modifierGroups": [],
+      "allergens": [
+        "大豆"
+      ],
+      "tags": []
+    },
+    {
+      "id": "D04",
+      "name": "桂花米酿",
+      "description": "糯米酒酿配桂花，微甜带酒香。",
+      "category": "drink",
+      "priceCents": 1600,
+      "memberPriceCents": 1400,
+      "course": "drink",
+      "windows": [
+        "all"
+      ],
+      "stock": 30,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "cup-tea",
+      "modifierGroups": [],
+      "allergens": [
+        "米"
+      ],
+      "tags": [
+        "含微量酒精"
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "柠檬红茶",
+      "description": "锡兰红茶现萃，加鲜柠檬片。",
+      "category": "drink",
+      "priceCents": 1400,
+      "memberPriceCents": 1200,
+      "course": "drink",
+      "windows": [
+        "all"
+      ],
+      "stock": 40,
+      "initialSoldOut": false,
+      "maxQty": 6,
+      "icon": "cup-tea",
+      "modifierGroups": [],
+      "allergens": [],
+      "tags": []
+    },
+    {
+      "id": "D06",
+      "name": "冷萃乌龙",
+      "description": "高山乌龙低温冷萃，回甘清冽。",
+      "category": "drink",
+      "priceCents": 1600,
+      "memberPriceCents": 1400,
+      "course": "drink",
+      "windows": [
+        "all"
+      ],
+      "stock": 30,
+      "initialSoldOut": false,
+      "maxQty": 6,
+      "icon": "cup-tea",
+      "modifierGroups": [],
+      "allergens": [],
+      "tags": []
+    },
+    {
+      "id": "D07",
+      "name": "晚市特调·陈皮山楂饮",
+      "description": "陈皮与山楂同煮，酸甜生津，晚市限定。",
+      "category": "drink",
+      "priceCents": 2000,
+      "memberPriceCents": 1800,
+      "course": "drink",
+      "windows": [
+        "dinner"
+      ],
+      "stock": 16,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "cup-cold",
+      "modifierGroups": [],
+      "allergens": [],
+      "tags": [
+        "晚市限定"
+      ]
+    },
+    {
+      "id": "D08",
+      "name": "午市例饮·绿豆沙",
+      "description": "绿豆熬沙，绵密解暑，午市限定。",
+      "category": "drink",
+      "priceCents": 1200,
+      "memberPriceCents": 1000,
+      "course": "drink",
+      "windows": [
+        "lunch"
+      ],
+      "stock": 20,
+      "initialSoldOut": false,
+      "maxQty": 4,
+      "icon": "cup-cold",
+      "modifierGroups": [],
+      "allergens": [],
+      "tags": [
+        "午市限定"
+      ]
+    }
+  ],
+  "windows": {
+    "lunch": {
+      "label": "午市",
+      "startMinute": 660,
+      "endMinute": 840
+    },
+    "dinner": {
+      "label": "晚市",
+      "startMinute": 1020,
+      "endMinute": 1260
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "defaultTable": "A01",
+  "tables": [
+    {
+      "id": "A01",
+      "label": "1号桌",
+      "seats": 2
+    },
+    {
+      "id": "A02",
+      "label": "2号桌",
+      "seats": 2
+    },
+    {
+      "id": "A03",
+      "label": "3号桌",
+      "seats": 4
+    },
+    {
+      "id": "A04",
+      "label": "4号桌",
+      "seats": 4
+    },
+    {
+      "id": "A05",
+      "label": "5号桌",
+      "seats": 4
+    },
+    {
+      "id": "A06",
+      "label": "6号桌",
+      "seats": 6
+    },
+    {
+      "id": "A07",
+      "label": "7号桌",
+      "seats": 6
+    },
+    {
+      "id": "A08",
+      "label": "8号桌",
+      "seats": 4
+    },
+    {
+      "id": "A09",
+      "label": "9号桌",
+      "seats": 2
+    },
+    {
+      "id": "A10",
+      "label": "10号桌",
+      "seats": 4
+    },
+    {
+      "id": "A11",
+      "label": "11号桌",
+      "seats": 6
+    },
+    {
+      "id": "A12",
+      "label": "12号桌",
+      "seats": 4
+    }
+  ]
+}

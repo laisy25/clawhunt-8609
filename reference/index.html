@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F0E4">
+  <title>巷口小馆 · 晚高峰点餐</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="diner">
+  <a class="skip-link" href="#menu">跳到菜单</a>
+  <div class="storage-banner" data-testid="storage-banner" id="storage-banner" role="status" hidden>
+    存储不可用：本页可继续点餐，但刷新后数据不会保留，也无法与后厨同步。
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="48" height="48">
+      <div class="brand-copy">
+        <p class="brand-name">巷口小馆</p>
+        <p class="brand-sub">晚高峰 · 扫码点餐</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <span class="chip chip-table" data-testid="table-label" id="table-label">A01 · 1号桌</span>
+      <span class="chip chip-clock" data-testid="clock-label" id="clock-label">午市 · 12:30</span>
+      <label class="switch" for="member-toggle">
+        <input type="checkbox" id="member-toggle" data-testid="member-toggle">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="switch-text">会员价</span>
+      </label>
+      <div class="segmented" role="group" aria-label="就餐方式">
+        <button type="button" class="seg-btn" data-testid="mode-dine" id="mode-dine" aria-pressed="true">堂食</button>
+        <button type="button" class="seg-btn" data-testid="mode-takeaway" id="mode-takeaway" aria-pressed="false">外带</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">今日灶上</p>
+        <h1 class="hero-title" id="hero-title">今晚，吃点灶火气。</h1>
+        <p class="hero-sub" id="hero-sub">现炒现做，扫码点单；后厨同步出餐。午市 11:00–14:00 · 晚市 17:00–21:00。</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <img src="assets/icons/plate-stirfry.svg" alt="" width="96" height="96">
+      </div>
+    </section>
+
+    <section class="menu-tools" aria-label="搜索与分类">
+      <div class="search-wrap">
+        <label class="sr-only" for="search">搜索菜品</label>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <input id="search" data-testid="search" type="search" placeholder="找菜名、口味或食材" autocomplete="off">
+      </div>
+      <nav class="cats" aria-label="菜品分类" id="cats">
+        <button type="button" class="cat-chip" data-testid="cat-all" data-cat="all" aria-pressed="true">全部</button>
+      </nav>
+    </section>
+
+    <section id="menu" class="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title" class="sr-only">菜单</h2>
+      <div class="success-banner" data-testid="order-success" id="order-success" role="status" hidden></div>
+      <div class="empty-state" data-testid="menu-empty" id="menu-empty" hidden>
+        <strong>没有找到匹配的菜品</strong>
+        <span>换个关键词，或点「全部」看看。</span>
+      </div>
+      <div id="menu-body" data-testid="menu-body"></div>
+    </section>
+
+    <section class="orders" id="orders" aria-labelledby="orders-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">本桌</p>
+          <h2 id="orders-title">已下订单</h2>
+        </div>
+        <button type="button" class="ghost-btn" data-testid="reset-data" id="reset-data">重置演示数据</button>
+      </div>
+      <div class="orders-empty" data-testid="orders-empty" id="orders-empty">还没有订单。选好菜，去结算吧。</div>
+      <div id="orders-list" data-testid="orders-list"></div>
+    </section>
+  </main>
+
+  <footer class="cartbar">
+    <button type="button" class="cart-open" id="cart-open" data-testid="cart-open" aria-haspopup="dialog" aria-controls="cart-dialog">
+      <span class="cart-count-wrap">
+        <span class="cart-badge" data-testid="cart-count" id="cart-count">0</span>
+        <span>购物车</span>
+      </span>
+      <span class="cart-subtotal" data-testid="cart-bar-total" id="cart-bar-total" data-cents="0">商品小计 ¥0.00</span>
+      <span class="cart-cta">去结算</span>
+    </button>
+  </footer>
+
+  <div class="toast" data-testid="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" data-testid="cart-live" id="cart-live" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="sheet dish-dialog" id="dish-dialog" data-testid="dish-dialog" aria-label="菜品规格">
+    <div class="dialog-scroll" id="dish-dialog-body"></div>
+  </dialog>
+
+  <dialog class="sheet cart-dialog" id="cart-dialog" data-testid="cart-dialog" aria-label="购物车与结算">
+    <div class="dialog-scroll" id="cart-dialog-body"></div>
+  </dialog>
+
+  <dialog class="sheet split-dialog" id="split-dialog" data-testid="split-dialog" aria-label="分账">
+    <div class="dialog-scroll" id="split-dialog-body"></div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/availability.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
