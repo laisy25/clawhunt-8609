@@ -11,6 +11,7 @@ node tests/engine.test.js
 python -m pytest tests/e2e -q --no-header --tb=short
 python tests/cross_check.py <pack-10718> <pack-9836>
 python scripts/clean_run.py
+python scripts/file_manifest.py --check   # 根 MANIFEST.sha256；在最终提交树上复核
 ```
 
 ## 文本记录
@@ -20,7 +21,7 @@ python scripts/clean_run.py
 | [`identify.txt`](identify.txt) | 题面组（brief / rubric / 三轮任务）与 `input/` 输入的逐文件 SHA-256、briefKey、inputKey、联合 key；`--write-sums` 同时写 `input/SHA256SUMS` | 25 个输入文件；三个组合 key 已输出 |
 | [`oracle.txt`](oracle.txt) | 独立 Python 复算：20 组真实数据向量 + 4 组合成边界向量 + 4 个可售性场景 × 48 项 + 5 组 split + 5 组规格校验 | 全部通过（`vectors.json matches the independent oracle`） |
 | [`engine.txt`](engine.txt) | 参考 JS 引擎（`reference/js/pricing.js`、`availability.js`）与 `tests/vectors.json` 逐分比较 | **PASS: 562 assertions** |
-| [`e2e.txt`](e2e.txt) | pytest / Playwright 17 个端到端用例（点餐、结算、券、KDS、退菜、86、刷新持久化与存储降级、分账、键盘、对比度、响应式、运行时改价、非法桌台） | **17 passed** |
+| [`e2e.txt`](e2e.txt) | pytest / Playwright 17 个端到端用例（点餐、结算、券、KDS、退菜、86、刷新持久化、存储禁用降级、损坏或语义非法状态恢复、分账、键盘、对比度、响应式、运行时改价、非法桌台；含固定 `clock` 与省略 `clock` 的实机时钟测试） | **17 passed** |
 | [`cross-check.txt`](cross-check.txt) | 与两个公开同型题包的文件级 SHA-256 比较 | **0 个逐字节相同文件** |
 | [`clean-run.txt`](clean-run.txt) | 将整个仓库复制到新的临时目录后：`generate.py` 确定性检查 → oracle → engine → E2E | `generate` 53 文件未变；**CLEAN RUN PASS** |
 | [`env.txt`](env.txt) | OS、Python、Node、pytest、Playwright、Chromium 版本；运行时与测试依赖说明 | 已记录；不含个人路径或凭据 |
@@ -48,8 +49,9 @@ python scripts/clean_run.py
 
 比较忽略 `.git`、`__pycache__`、`.pytest_cache` 与 `node_modules`。结果是 0 个逐字节相同的文件；这不等于跨所有可能题包的语义无重复证明，且这两个仓库的平台验收状态未在此核实。
 
-## 版本与复跑约定
+## 版本、清单与复跑约定
 
+- 根 [`MANIFEST.sha256`](../MANIFEST.sha256) 覆盖除自身外的全部交付文件（含 `reference/`、`tests/`、`evidence/`）；`python scripts/file_manifest.py --check` 可核验。`input/SHA256SUMS` 是输入子集。
 - 记录针对的是本次最终提交前的工作树；参考实现、数据、测试与生成脚本在记录后不再改变（除文档/证据文本外）。最终提交号见平台交付说明。
 - 复跑步骤：见仓库根 `README.md` 的「快速验收」与 `rubric.md` 的「复跑与人工复核」。
 - 任何对 `input/`、`rubric.md`、`brief.md` 或 `task/` 的修改，都应重跑 `python identify.py --write-sums`、`python tests/oracle.py --check`、`node tests/engine.test.js`、`python -m pytest tests/e2e -q`、`tests/cross_check.py` 与 `scripts/clean_run.py`，并更新本索引。

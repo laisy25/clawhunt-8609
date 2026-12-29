@@ -15,7 +15,7 @@ python -m http.server 8609 --bind 127.0.0.1
 - 点餐页：<http://127.0.0.1:8609/reference/index.html?table=A03&clock=12:30>
 - 后厨 KDS：<http://127.0.0.1:8609/reference/kds.html?clock=12:30>
 
-`table` 可省略（默认 A01）；`clock` 可省略（按本机时间）。两个页面在同一浏览器同一源下共享 `localStorage` 键 `shdc:v1:state`，并通过 BroadcastChannel 与 `storage` 事件同步。
+`table` 可省略（默认 A01）；`clock` 可省略（按本机时间，每 30 秒按本机分钟刷新；显式传入合法 `clock` 时保持固定，供测试与演示复现）。两个页面在同一浏览器同一源下共享 `localStorage` 键 `shdc:v1:state`，并通过 BroadcastChannel 与 `storage` 事件同步。
 
 也可以直接用近期 Chromium 打开 `index.html` / `kds.html`；建议使用上面的静态服务器，以便完整验证跨标签同步与本地存储。
 

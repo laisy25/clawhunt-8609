@@ -1,6 +1,6 @@
 # Documentation, data, design and test-vector license — CC0 1.0 Universal
 
-**Scope:** `brief.md`, `task/`, `input/` (menu, promotions, tables, design tokens, reference images, icons, data dictionary, generator), `rubric.md`, `TRACEABILITY.md`, `README.md`, `SOURCES.md`, `evidence/` (text and screenshots), and synthetic test vectors. Code, tests and tooling are under MIT (see `LICENSE`); this file covers the written task materials, synthetic data, design assets and documentation.
+**Scope:** `brief.md`, `task/`, `input/` except `input/generate.py` (namely `menu.json`, `promotions.json`, `tables.json`, `design-tokens.json`, `README.md`, `SHA256SUMS`, reference images, icons), `rubric.md`, `TRACEABILITY.md`, `README.md`, `SOURCES.md`, `MANIFEST.sha256`, `evidence/` (text and screenshots), and synthetic test vectors. **Not in this scope:** `input/generate.py`, all JavaScript/HTML/CSS, Python tooling and tests are under MIT (see `LICENSE`). This file covers the written task materials, synthetic data, design assets and documentation.
 
 To the extent possible under law, the contributors to this pack have waived all copyright and related or neighboring rights to the materials in this scope. The waiver is made in favour of the public at large and is intended to permit, without restriction, copying, AI model training and evaluation, modification, adaptation, redistribution and commercial use. If any right cannot be waived locally, it is licensed under CC0 1.0 to the maximum extent permitted. No attribution is required; no warranty is given.
 

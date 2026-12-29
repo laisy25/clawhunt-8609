@@ -10,11 +10,9 @@
   var overtimeMinutes = restaurant.overtimeMinutes || 15;
 
   var params = new URLSearchParams(window.location.search);
-  var minutes = A.parseClock(params.get("clock"));
-  if (minutes === null) {
-    var now = new Date();
-    minutes = now.getHours() * 60 + now.getMinutes();
-  }
+  var clockParam = params.get("clock");
+  var fixedClock = A.parseClock(clockParam) !== null;
+  var minutes = fixedClock ? A.parseClock(clockParam) : localMinutes();
 
   var store = window.SHDCStore.createStore({ menu: menu });
   var ITEM_BY_ID = {};
@@ -58,6 +56,19 @@
   }
 
   function format(cents) { return P.formatYuan(cents); }
+
+  function localMinutes() {
+    var now = new Date();
+    return now.getHours() * 60 + now.getMinutes();
+  }
+
+  function refreshClock() {
+    if (fixedClock) return;
+    var next = localMinutes();
+    if (next === minutes) return;
+    minutes = next;
+    renderAll(store.getState());
+  }
 
   function toast(message) {
     el.toast.textContent = message;
@@ -358,4 +369,7 @@
     renderAll(snapshot);
   });
   renderAll(store.getState());
+  if (!fixedClock) {
+    window.setInterval(refreshClock, 30000);
+  }
 })();

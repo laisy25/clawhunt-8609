@@ -6,5 +6,5 @@ oracle: PASS
 $ node tests/engine.test.js
 engine: PASS: 562 assertions — 20 real vectors, 4 synthetic vectors, 4 availability cases (192 items), 5 split cases, 5 modifier cases
 $ python -m pytest -q
-e2e: 17 passed in 30.98s
+e2e: 17 passed in 32.55s
 CLEAN RUN PASS

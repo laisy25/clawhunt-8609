@@ -27,11 +27,8 @@
   }
 
   var clockParam = params.get("clock");
-  var minutes = A.parseClock(clockParam);
-  if (minutes === null) {
-    var now = new Date();
-    minutes = now.getHours() * 60 + now.getMinutes();
-  }
+  var fixedClock = A.parseClock(clockParam) !== null;
+  var minutes = fixedClock ? A.parseClock(clockParam) : localMinutes();
   var windowNow = A.currentWindow(minutes, menu);
 
   var store = window.SHDCStore.createStore({ menu: menu });
@@ -95,7 +92,29 @@
 
   function format(cents) { return P.formatYuan(cents); }
 
+  function localMinutes() {
+    var now = new Date();
+    return now.getHours() * 60 + now.getMinutes();
+  }
+
   function fmtTime(min) { return A.formatClock(min); }
+
+  /** When no fixed ?clock= is given, follow the real wall clock at 30s granularity. */
+  function refreshClock() {
+    if (fixedClock) return;
+    var next = localMinutes();
+    if (next === minutes) return;
+    minutes = next;
+    var nextWindow = A.currentWindow(minutes, menu);
+    if (nextWindow !== windowNow) {
+      windowNow = nextWindow;
+      store.update(function (state) {
+        pruneCoupon(state);
+        return true;
+      });
+    }
+    renderAll(store.getState());
+  }
 
   function focusSelector() {
     if (!document.activeElement) return null;
@@ -1148,4 +1167,7 @@
     renderAll(snapshot);
   });
   renderAll(store.getState());
+  if (!fixedClock) {
+    window.setInterval(refreshClock, 30000);
+  }
 })();

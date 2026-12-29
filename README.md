@@ -7,6 +7,8 @@
 一句话：**用一份原创菜单、促销与桌台数据，交付一台「同桌点餐 + 确定性结算 + 后厨 KDS 联动」的网页；难点是优惠优先级与取整、不可售重校验、防重复提交、跨标签同步和键盘可达，而不是页面数量。**
 
 > 这是一个**题目包**（给评测/训练用的一道完整题），不是面向真实餐厅的生产系统。全部内容为原创合成与 AI 制作；**不是真实委托脱敏，也没有真人设计师/工程师署名**。来源披露见 [SOURCES.md](SOURCES.md)。
+>
+> 说明：`input/design/` 的三张参考图由参考成品在同一份数据下实拍生成，**不是独立第三方或具名设计师的设计稿**；图标与设计令牌为自绘/原创，详见 [`input/README.md`](input/README.md)。
 
 ---
 
@@ -48,8 +50,9 @@ python -m pip install -r tests/requirements-e2e.txt
 python -m playwright install chromium
 python -m pytest tests/e2e -q
 
-# 4) 指纹、来源自定义哈希、去重、净环境复跑
+# 4) 指纹、全仓库哈希、去重、净环境复跑
 python identify.py --write-sums
+python scripts/file_manifest.py --check
 python tests/cross_check.py <另一个解压题包目录>
 python scripts/clean_run.py
 ```
@@ -67,7 +70,7 @@ python scripts/clean_run.py
 | --- | --- | --- |
 | 独立 Python oracle | 20 组真实数据向量 + 4 组合成边界向量 + 4 个可售性场景 × 48 项 + 5 组 split + 5 组规格校验，全部一致 | [`evidence/oracle.txt`](evidence/oracle.txt) |
 | Node 引擎断言 | **562 assertions PASS** | [`evidence/engine.txt`](evidence/engine.txt) |
-| Playwright E2E | **17 passed**（键盘、对比度、触控、320–1440、跨标签、存储降级、双击防重、实时改价等） | [`evidence/e2e.txt`](evidence/e2e.txt) |
+| Playwright E2E | **17 passed**（键盘、对比度、触控、320–1440、跨标签、存储降级、双击防重、实时改价、损坏/非法状态恢复、省略 `clock` 的实时时钟等） | [`evidence/e2e.txt`](evidence/e2e.txt) |
 | 净环境复跑 | 临时目录复制 → `generate.py` 确定性（53 文件未变）→ oracle → engine → E2E → **CLEAN RUN PASS** | [`evidence/clean-run.txt`](evidence/clean-run.txt) |
 | 同型公开题包去重 | 与 #10718、#9836 两个公开题包比较：**0 个逐字节相同文件** | [`evidence/cross-check.txt`](evidence/cross-check.txt) |
 | 截图 | 7 张证据截图与 3 张输入设计稿，390×844 / 1440×900 | [`evidence/screenshots/`](evidence/screenshots/) |
@@ -86,6 +89,7 @@ clawhunt-8609/
 ├── SOURCES.md                来源、制作方式、授权范围（如实披露）
 ├── LICENSE (MIT)            代码/测试/工具
 ├── LICENSE-DOCS.md (CC0)    题面/数据/设计/文档/向量
+├── MANIFEST.sha256           全仓库（除自身）SHA-256 清单；file_manifest.py 可核验
 ├── identify.py              题面与输入指纹；--write-sums 生成 input/SHA256SUMS
 ├── task/                    round-1..3.md 三轮演进
 ├── input/                   menu.json / promotions.json / tables.json /
@@ -95,6 +99,7 @@ clawhunt-8609/
 ├── tests/                   oracle.py、vectors.json、engine.test.js、
 │                            e2e/test_app.py、capture_evidence.py、cross_check.py
 ├── scripts/clean_run.py     复制到临时目录后一键复跑
+├── scripts/file_manifest.py 生成/核对根 MANIFEST.sha256
 ├── evidence/                本次实跑的原始输出、截图、指纹、去重、环境
 ├── pytest.ini               E2E 的测试路径配置
 └── .gitattributes / .gitignore
@@ -107,7 +112,7 @@ clawhunt-8609/
 | 1. 完整「餐饮点餐·Visual Coding·专家」题：原始需求、输入素材、参考成品、rubric 四部分齐全，放一个目录/仓库 | `brief.md` + `task/`；`input/`；`reference/`；`rubric.md`；同仓 | 目录表；`TRACEABILITY.md`；`identify.py`；`evidence/identify.txt` |
 | 2. 参考成品能在干净环境启动运行，与原始需求逐条对应，可达交付水准 | 零构建/零外网/零运行时依赖；`python3 -m http.server` 即可；三轮需求逐条落在实现、测试与 rubric 上 | `tests/oracle.py`（20+4 向量）、`engine.test.js`（562）、`pytest`（17）、`scripts/clean_run.py`（PASS）；`TRACEABILITY.md` |
 | 3. rubric 对视觉、功能、定量结果各有可判定（是/否）的达标条件 | 35 项：V1–V6、F1–F16、Q1–Q10、S1–S3，每项写有是/否判据、方法或证据 | `rubric.md`；可复跑检查覆盖 Q1–Q10 与 F1–F16 的主要行为；V1/V3 及少量展示细节按截图与步骤人工对照 |
-| 4. 附素材来源与授权说明（覆盖训练并允许改写） | 全量来源表（逐类/逐文件）、AI 制作与来源披露、MIT + CC0、训练/评测/改写/再分发范围 | `SOURCES.md`、`LICENSE`、`LICENSE-DOCS.md`；`input/SHA256SUMS` |
+| 4. 附素材来源与授权说明（覆盖训练并允许改写） | 来源表（按类别并说明全部文件为 AI 制作）、AI 制作与来源披露、MIT + CC0、训练/评测/改写/再分发范围 | `SOURCES.md`、`LICENSE`、`LICENSE-DOCS.md`；`input/SHA256SUMS`、`MANIFEST.sha256` |
 | 5. 属指定场景与题型，不与其他单重复 | 餐饮点餐 · Visual Coding 网站开发 · 专家；三轮场景；题面/数据/视觉/代码全新；同型公开包文件级比较 0 相同 | `brief.md`；`evidence/cross-check.txt`（比较对象、计数、命令）；`identify.py` |
 
 `rubric.md` 的已知边界与不与人工评审绑定的声明也在表尾列出；其中「来源」一条只作如实披露，不声称满足 “真实委托脱敏 / 从业者制作” 路径，也不声称已获买家确认。若买方要求真人从业者制作、审阅或署名，需要另行组织；本仓库没有这类署名或背书。

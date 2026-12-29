@@ -17,6 +17,14 @@
     return typeof n === "number" && Number.isInteger(n);
   }
 
+  var ORDER_STATUSES = {
+    waiting: true,
+    queued: true,
+    cooking: true,
+    ready: true,
+    void: true,
+  };
+
   function createStore(options) {
     var menu = options.menu;
     var key = options.storageKey || STATE_KEY;
@@ -30,6 +38,61 @@
       var items = menu.items || [];
       items.forEach(function (item) { map[item.id] = item; });
       return map;
+    }
+
+    /**
+     * Validate and normalize one cart line's modifier selections. When the
+     * pricing engine is loaded (it always is in both pages) this uses the same
+     * required/unknown/duplicate rules as the checkout. Invalid stored lines
+     * are dropped instead of being allowed to crash pricing on load.
+     */
+    function normalizedModifierIds(item, ids) {
+      var pricing = root.SHDCPricing;
+      if (pricing && typeof pricing.normalizeModifiers === "function") {
+        var normalized = pricing.normalizeModifiers(item, ids, menu);
+        return normalized.ok ? normalized.modifierIds : null;
+      }
+      // Minimal fallback for a page that loads the store without pricing:
+      // require every required group to be present.
+      var groups = menu.modifierGroups || {};
+      for (var i = 0; i < (item.modifierGroups || []).length; i += 1) {
+        var groupId = item.modifierGroups[i];
+        var group = groups[groupId];
+        if (!group || !group.required) continue;
+        var found = ids.some(function (raw) {
+          return typeof raw === "string" && raw.indexOf(groupId + ":") === 0;
+        });
+        if (!found) return null;
+      }
+      return ids;
+    }
+
+    function validOrder(order, byId) {
+      if (!order || typeof order !== "object") return false;
+      if (typeof order.id !== "string" || !order.id) return false;
+      if (!isInt(order.seq) || order.seq < 0) return false;
+      if (order.mode !== "dine_in" && order.mode !== "takeaway") return false;
+      if (typeof order.tableLabel !== "string") return false;
+      if (!isInt(order.placedAtMinutes) || order.placedAtMinutes < 0 || order.placedAtMinutes > 1439) return false;
+      if (typeof order.placedAtLabel !== "string") return false;
+      if (typeof order.member !== "boolean") return false;
+      if (!isInt(order.packagingFee) || !isInt(order.serviceCharge)) return false;
+      if (!isInt(order.totalCents) || !isInt(order.totalQuantity)) return false;
+      if (!Array.isArray(order.lines) || order.lines.length === 0) return false;
+      for (var i = 0; i < order.lines.length; i += 1) {
+        var line = order.lines[i];
+        if (!line || typeof line !== "object") return false;
+        if (typeof line.lineId !== "string" || !line.lineId) return false;
+        if (typeof line.itemId !== "string" || !byId[line.itemId]) return false;
+        if (typeof line.name !== "string") return false;
+        if (!isInt(line.qty) || line.qty < 1) return false;
+        if (!isInt(line.unitCents) || line.unitCents < 0) return false;
+        if (!isInt(line.lineTotalCents) || line.lineTotalCents < 0) return false;
+        if (!Array.isArray(line.modifiers) || !Array.isArray(line.modifierIds)) return false;
+        if (typeof line.note !== "string") return false;
+        if (!ORDER_STATUSES[line.status]) return false;
+      }
+      return true;
     }
 
     function defaultState() {
@@ -59,6 +122,7 @@
       var base = defaultState();
       if (!raw || typeof raw !== "object" || raw.version !== 1) return base;
 
+      var byId = itemIndex();
       base.seq = isInt(raw.seq) && raw.seq >= 0 ? raw.seq : 0;
       base.requestSeq = isInt(raw.requestSeq) && raw.requestSeq >= 0 ? raw.requestSeq : 0;
       base.member = raw.member === true;
@@ -69,11 +133,14 @@
         var seen = {};
         base.cart = raw.cart.filter(function (line) {
           if (!line || typeof line !== "object") return false;
-          if (!Object.prototype.hasOwnProperty.call(itemIndex(), line.itemId)) return false;
+          var item = byId[line.itemId];
+          if (!item) return false;
           if (!isInt(line.qty) || line.qty < 1) return false;
           var ids = Array.isArray(line.modifierIds)
             ? line.modifierIds.filter(function (v) { return typeof v === "string"; })
             : [];
+          ids = normalizedModifierIds(item, ids);
+          if (ids === null) return false;
           var note = typeof line.note === "string" ? line.note.trim().slice(0, 80) : "";
           var k = line.itemId + "|" + ids.slice().sort().join(",") + "|" + note;
           if (seen[k]) return false;
@@ -93,21 +160,20 @@
 
       if (Array.isArray(raw.orders)) {
         base.orders = raw.orders.filter(function (order) {
-          return order && typeof order === "object" && typeof order.id === "string" &&
-            Array.isArray(order.lines);
+          return validOrder(order, byId);
         });
       }
 
-      var ids = Object.keys(itemIndex());
+      var ids = Object.keys(byId);
       raw.soldOut = raw.soldOut && typeof raw.soldOut === "object" ? raw.soldOut : {};
       raw.stock = raw.stock && typeof raw.stock === "object" ? raw.stock : {};
       ids.forEach(function (id) {
         base.soldOut[id] = Object.prototype.hasOwnProperty.call(raw.soldOut, id)
           ? raw.soldOut[id] === true
-          : !!itemIndex()[id].initialSoldOut;
+          : !!byId[id].initialSoldOut;
         base.stock[id] = isInt(raw.stock[id]) && raw.stock[id] >= 0
           ? raw.stock[id]
-          : itemIndex()[id].stock;
+          : byId[id].stock;
       });
 
       base.cartRequestId = typeof raw.cartRequestId === "string" ? raw.cartRequestId : null;

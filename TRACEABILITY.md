@@ -9,7 +9,7 @@
 | 1. 完整题包：原始需求、输入素材、参考成品、rubric 四部分同目录/仓库 | `brief.md`、`task/round-1..3.md`；`input/`；`reference/`；`rubric.md` | `README.md` 四部分表；`identify.py --write-sums`；目录/文件清单；`rubric.md` 35 行 | 全部同仓；`input/SHA256SUMS` 覆盖本目录全部输入文件（见该文件清单） |
 | 2. 参考成品干净环境可运行、逐条对应需求、达交付水准 | `reference/index.html`、`reference/kds.html`、`reference/js/*`、`reference/css/style.css` | 无构建、无外网、无运行时依赖；`python3 -m http.server 8609`；`tests/oracle.py --check`、`node tests/engine.test.js`、`python -m pytest tests/e2e -q`、`scripts/clean_run.py` | **562** 条引擎断言通过；**17** 个 E2E 通过；净环境 **CLEAN RUN PASS**（`evidence/clean-run.txt`） |
 | 3. rubric 对视觉、功能、定量各有可判定（是/否）条件 | `rubric.md` | 35 项：视觉 V1–V6、功能 F1–F16、定量 Q1–Q10、来源 S1–S3；每项写「是/否」判据、检查方法、证据；`tests/` 可复跑 | 35/35 项有判据；可复跑检查覆盖 Q1–Q10、F1–F16 的主要行为与 V2/V4/V5/V6 的量化条件；V1/V3 及少量展示细节按截图与步骤人工对照 |
-| 4. 素材来源与授权说明，覆盖训练并允许改写 | `SOURCES.md`、`LICENSE`、`LICENSE-DOCS.md`、`input/SHA256SUMS`、`identify.py` | 来源逐类表；AI 制作与未确认来源路径的披露；MIT（代码/测试）+ CC0 1.0（题面/数据/设计/文档/向量）；无第三方素材/真实数据/凭证 | 已附；详见 `SOURCES.md` §1、§2、§5 |
+| 4. 素材来源与授权说明，覆盖训练并允许改写 | `SOURCES.md`、`LICENSE`、`LICENSE-DOCS.md`、`input/SHA256SUMS`、`MANIFEST.sha256`、`identify.py` | 来源逐类表；AI 制作与未确认来源路径的披露；MIT（代码/测试）+ CC0 1.0（题面/数据/设计/文档/向量）；无第三方素材/真实数据/凭证 | 已附；详见 `SOURCES.md` §1、§2、§5 |
 | 5. 指定场景与题型、不与其他单重复 | `brief.md`（餐饮点餐 · Visual Coding · 专家）；全部内容新作 | 与同型公开题包 #10718/#9836 做文件级 SHA-256 比较；`identify.py` 题面/输入指纹 | **0** 个逐字节相同文件（`evidence/cross-check.txt`）；比较范围见该文件，不宣称语义全平台唯一 |
 
 ## 二、三轮需求 → 实现 / 测试 / rubric
@@ -35,6 +35,7 @@
 | 券资格：门槛、会员限定、午市限定、封顶；不可用禁用并说明原因 | `pricing.js` `couponStatus`；`app.js` `couponOptionHtml`/`couponReasonText` | `test_coupon_eligibility...`；oracle/engine V05/V06/V07/V08/V12/V16/V18 | F6、Q3、Q4 |
 | 已选券因改车/取消会员失效时自动取消并提示 | `app.js` `pruneCoupon`/`transact`；`store.js` | `test_coupon_eligibility...`（取消会员后 `couponId=null`） | F6 |
 | 刷新保存购物车/会员/模式/券/订单/库存；`shdc:v1:state` | `store.js` 版本化状态、`sanitize`、`writeState` | `test_reload_persistence_and_reset`；`test_storage_unavailable_degrades` | F10、F4 |
+| 损坏/语义非法存储状态：损坏 JSON、规格缺失或未知、订单结构损坏时不崩溃 | `store.js` `sanitize`/`validOrder`/`normalizedModifierIds`；加载时降级 | `test_reload_persistence_and_reset`（`{broken`、缺规格 cart、坏订单） | F10 |
 | 需求中“共用规则/数据，别写死” | `pricing.js`/`availability.js` 接受 menu/promotions 参数；`data.js` 由 `generate.py` 生成 | oracle 独立输入；`test_runtime_reprice_is_not_hardcoded` | Q10、F1 |
 
 ### 第 3 轮（后厨与最终交付）
@@ -44,7 +45,7 @@
 | KDS 页面显示所有订单；实时到达；深色布局、5 个统计、右侧沽清 | `reference/kds.html`、`reference/js/kds.js`、`reference/css/style.css` | `test_kds_cross_tab...`；`evidence/screenshots/05-kds-1440.png` | V3、V5、F11、F12 |
 | 冷菜/饮品自动待制作；热菜/主食先待起菜；整单起菜；开始制作；出餐 | `kds.js` `ticketHtml` 与事件委托；`app.js` 提交时初始化 `status` | `test_kds_cross_tab...`；oracle 订单状态规则 | F12、Q9 |
 | 退菜仅待起菜/待制作；回补库存；按单价退款；不回算优惠；合计不变 | `kds.js` 退菜分支；`app.js` 初始 `status` | `test_kds_cross_tab...`（D01 58→60；退款文案）；`test_kds_overtime...` | F13、Q7 |
-| 超时 15 分钟、`data-overtime`、超时计数与完成清零 | `kds.js` `isOvertime`/`ticketHtml`/统计；`menu.restaurant.overtimeMinutes` | `test_kds_overtime...` | F12、Q9 |
+| 超时 15 分钟、`data-overtime`、超时计数与完成清零 | `kds.js` `isOvertime`/`ticketHtml`/统计；`app.js`/`kds.js` 省略 `clock` 时 30 秒刷新；`menu.restaurant.overtimeMinutes` | `test_kds_overtime...`（固定 clock + Playwright clock 的实机时钟） | F12、Q9 |
 | 沽清 48 项、停售/恢复、前台卡片与购物车失效/恢复、已下订单不受影响 | `kds.js` `renderSoldout`/事件；`app.js` `availability`/`cartLineProblem` | `test_kds_soldout...` | F14、F5、V4 |
 | 点餐页与 KDS 跨标签同步：提交/KDS 操作/停售/重置 | `store.js` `BroadcastChannel` + `storage` 事件 | `test_kds_cross_tab...`、`test_kds_soldout...`、`test_reload...` | F10、F11 |
 | 双击/重复提交只生成一单，序列号与库存只加/扣一次 | `app.js` `submitOrder` 的同步锁、`cartRequestId` 校验；`store.js` | `test_double_click...` | F9、Q8 |
@@ -52,7 +53,7 @@
 | 分账 2–6 人、等额、余分前几位、合计等于订单合计 | `app.js` `fillSplitDialog`/`openSplit`；`pricing.js` `splitBill` | `test_split_bill_rounding`；oracle S1–S5 | F15、Q6 |
 | 只用键盘、对话框可访问名称/焦点陷阱/Esc 回焦、aria-live | `app.js` 原生 `<dialog>`、`showModal`、显式聚焦关闭按钮；`aria-live` 区域 | `test_keyboard_only_checkout_and_escape_focus` | F16、V6 |
 | 令牌、对比度、触控 44px、320–1440 无横向滚动、KDS 1024/1440 | `style.css`；`design-tokens.json` | `test_contrast_and_touch_targets`、`test_responsive_no_horizontal_overflow` | V1–V6、F16 |
-| 重置演示数据、来源/许可、去重、最终证据 | `app.js` reset；`SOURCES.md`/`LICENSE*`；`identify.py`/`cross_check.py` | `test_reload_persistence_and_reset`；`evidence/identify.txt`、`evidence/cross-check.txt` | F10、S1–S3 |
+| 重置演示数据、来源/许可、去重、最终证据 | `app.js` reset；`SOURCES.md`/`LICENSE*`；`identify.py`/`cross_check.py`；`scripts/file_manifest.py` | `test_reload_persistence_and_reset`；`evidence/identify.txt`、`evidence/cross-check.txt`、`MANIFEST.sha256` | F10、S1–S3 |
 
 ## 三、验证版本与命令
 

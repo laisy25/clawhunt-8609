@@ -27,6 +27,8 @@
 
 **未使用**：任何第三方图片、照片、插画、图标包、音频、视频、字体文件、地图、地图瓦片、埋点 SDK、CDN 库、UI 框架、统计代码、真实商标或真实门店资料。
 
+逐文件完整性：根目录 `MANIFEST.sha256` 列出本包每个交付文件（除清单自身与版本控制/缓存目录）的 SHA-256，可用 `python scripts/file_manifest.py --check` 核对；`input/SHA256SUMS` 是输入目录的 25 个文件子集；`identify.py` 给出题面组与输入组的组合指纹。`SOURCES.md` 按类别说明来源与制作方式（除标准 MIT/CC0 许可文本外，本包文件均为本项目原创/AI 制作，无第三方创意素材），哈希清单负责字节级完整性，两者互补。
+
 ## 3. 数据与隐私
 
 - `input/tables.json` 只有「A01–A12」「1号桌–12号桌」「座位数」等虚构信息；没有姓名、手机号、地址、支付信息或任何个人数据。
@@ -38,7 +40,7 @@
 ## 4. 制作方式与验证
 
 - 题面、数据生成器、参考实现、图标/设计令牌、测试与 rubric 由 AI 在本次 ClawHunt 单内制作；具体顺序为：规则与数据 → 设计与实现 → 独立复算 → E2E → 文档与归档。
-- 验证证据在 `evidence/`：`oracle.txt`（独立 Python 复算）、`engine.txt`（参考 JS 与独立向量 562 条断言）、`e2e.txt`（17 个 Playwright 用例）、`clean-run.txt`（临时目录中重跑生成/复算/引擎/E2E）、`identify.txt`、`cross-check.txt`、`screenshots/`、`env.txt`。测试版本与命令在 `README.md` 与 `evidence/INDEX.md` 记录。
+- 验证证据在 `evidence/`：`oracle.txt`（独立 Python 复算）、`engine.txt`（参考 JS 与独立向量 562 条断言）、`e2e.txt`（17 个 Playwright 用例）、`clean-run.txt`（临时目录中重跑生成/复算/引擎/E2E）、`identify.txt`、`cross-check.txt`、`screenshots/`、`env.txt`。测试版本与命令在 `README.md` 与 `evidence/INDEX.md` 记录。全仓库哈希清单为根 `MANIFEST.sha256`。
 - 参考实现不含任何「自证式硬编码」：`test_runtime_reprice_is_not_hardcoded` 在运行时替换数据 bundle 的价格后检查界面结果；`tests/oracle.py` 用独立 Python 重新计算并与 JS 引擎逐分比较。
 - 三张参考图由参考成品生成，不是从第三方取得的「答案图」；图标的 SVG 源同仓保留，可复现。
 
@@ -46,6 +48,7 @@
 
 - **代码、测试、工具脚本**：MIT（见 `LICENSE`）。允许使用、复制、修改、合并、发布、分发、再许可和/或销售，保留版权与许可声明即可。
 - **题面、数据、设计令牌、参考图、图标、rubric、文档、测试向量与证据文本**：CC0 1.0（见 `LICENSE-DOCS.md`）。在最大范围内放弃著作权及邻接权；允许复制、AI 模型训练、评测、改写加工、再分发、商用，无需署名。
+- **不在上述 CC0 范围**：`input/generate.py`、`reference/` 与 `tests/` 下的代码（JavaScript/HTML/CSS/Python）、工具脚本属于 MIT；`MANIFEST.sha256` 是文件清单，属于文档（CC0 范围）。
 - 上述许可覆盖 **AI 模型训练与评测**，并明确允许**改写加工**；许可自本次交付起生效，针对交付方可主张的部分。如平台/买方与交付方另行签署的正式条款不同，以正式条款为准。
 - 许可不扩展到：浏览器、pytest、Playwright、Chromium 等工具本身（它们不随包分发）；系统字体（由浏览器渲染，不再分发）；CC0/MIT 法律模板本身（标准文本）。
 - 本包不包含也可不授权任何真实商标、真实人物肖像、真实客户数据或第三方内容。

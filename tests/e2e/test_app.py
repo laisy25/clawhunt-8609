@@ -61,6 +61,7 @@ def contexts(browser):
         context = browser.new_context(
             viewport={"width": viewport[0], "height": viewport[1]},
             locale="zh-CN",
+            timezone_id="Asia/Shanghai",
             extra_http_headers=extra_http_headers,
         )
         if init_script:
@@ -523,6 +524,29 @@ def test_kds_overtime_badge_and_clears_when_complete(contexts, errors):
     expect(ticket).to_have_attribute("data-overtime", "false")
     assert kds_stats(kds)["overtime"] == 0
 
+    # Without ?clock=, both pages follow the live local time and the KDS
+    # 30-second tick advances elapsed/overtime. Playwright's clock API makes
+    # this deterministic.
+    live_context = contexts()
+    live_diner = watch(live_context.new_page(), errors)
+    live_diner.clock.install(time="2026-12-29T12:30:00+08:00")
+    live_diner.goto(f"{BASE_URL}/reference/index.html?table=A03", wait_until="networkidle")
+    expect(live_diner.locator('[data-testid="clock-label"]')).to_have_text("午市 · 12:30")
+    add_dish(live_diner, "D01", 1)
+    open_cart(live_diner)
+    submit(live_diner)
+
+    live_kds = watch(live_context.new_page(), errors)
+    live_kds.clock.install(time="2026-12-29T12:30:00+08:00")
+    live_kds.goto(f"{BASE_URL}/reference/kds.html", wait_until="networkidle")
+    live_ticket = live_kds.locator('[data-testid="ticket-A03-0001"]')
+    expect(live_ticket).to_be_visible()
+    expect(live_ticket).to_have_attribute("data-overtime", "false")
+    live_kds.clock.run_for(16 * 60 * 1000)
+    expect(live_kds.locator('[data-testid="kds-clock"]')).to_have_text("12:46")
+    expect(live_ticket).to_have_attribute("data-overtime", "true")
+    expect(live_kds.locator('[data-testid="stat-overtime"]')).to_have_attribute("data-count", "1")
+
 
 def test_split_bill_rounding(contexts, errors):
     page = open_diner(contexts(), errors)
@@ -591,6 +615,43 @@ def test_reload_persistence_and_reset(contexts, errors):
     expect(page.locator('[data-testid^="dish-"][data-item-id]')).to_have_count(48)
     expect(page.locator('[data-testid="cart-count"]')).to_have_text("0")
     expect(page.locator("#member-toggle")).not_to_be_checked()
+
+    # Syntactically valid JSON but semantically invalid state: a cart line
+    # missing its required modifier and a malformed order must be dropped,
+    # not allowed to crash pricing or rendering.
+    page.evaluate(
+        """() => {
+          localStorage.setItem('shdc:v1:state', JSON.stringify({
+            version: 1, seq: 5, requestSeq: 0, member: true, mode: 'dine_in', couponId: null,
+            cart: [
+              { itemId: 'C01', modifierIds: [], qty: 1 },
+              { itemId: 'C01', modifierIds: ['spice:none', 'addon:egg'], qty: 1 }
+            ],
+            orders: [
+              { id: 'A03-0009', seq: 9, table: 'A03', mode: 'dine_in', tableLabel: '3号桌',
+                placedAtLabel: '12:00', placedAtMinutes: 720, member: true,
+                lines: [{ itemId: 'C01' }], packagingFee: 0, serviceCharge: 0,
+                totalCents: 'oops', totalQuantity: 1 },
+              { id: 'A03-0010', seq: 10, table: 'A03', mode: 'dine_in', tableLabel: '3号桌',
+                placedAtLabel: '12:01', placedAtMinutes: 721, member: true, lines: [
+                  { lineId: 'A03-0010-L1', itemId: 'C01', name: '山椒鸡丝凉面', qty: 1,
+                    unitCents: 2800, lineTotalCents: 2800, modifiers: [],
+                    modifierIds: ['spice:none'], note: '', course: 'cold', status: 'queued' }
+                ], packagingFee: 0, serviceCharge: 280, totalCents: 3080, totalQuantity: 1 }
+            ],
+            soldOut: {}, stock: {}
+          }));
+        }"""
+    )
+    page.reload(wait_until="networkidle")
+    expect(page.locator('[data-testid="cart-count"]')).to_have_text("1")
+    expect(page.locator('[data-testid="order-card"]')).to_have_count(1)
+    expect(page.locator('[data-testid="order-id"]')).to_have_text("A03-0010")
+    open_cart(page)
+    expect(page.locator('[data-testid="cart-line"]')).to_have_count(1)
+    expect(page.locator('[data-testid="sum-total"]')).to_have_attribute("data-cents", "3080")
+    close_cart(page)
+    expect(page.locator('[data-testid="cart-live"]')).to_contain_text("购物车")
 
 
 def test_storage_unavailable_degrades(contexts, errors):
